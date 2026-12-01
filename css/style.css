@@ -1,0 +1,89 @@
+@font-face {
+  font-family: vazirmatn;
+  src: url(../fonts/webfonts/Vazirmatn-Regular.woff2);
+}
+:root {
+  --color-bg: linear-gradient(
+    167.44deg,
+    #0b7da1 0%,
+    #33aadd 47.38%,
+    #2dc8ea 100%
+  );
+  --color-text: #ffffff;
+}
+body {
+  font-family: vazirmatn;
+  width: 100%;
+  max-width: 1440px;
+  min-height: 844px;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+.app {
+  padding: 68px 58px 0;
+}
+.header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+.top-bar {
+  width: 418px;
+  height: 50px;
+ display: flex;
+ align-items: center;
+  padding: 0 24px;
+  gap: 10px;
+  border: 1px solid var(--color-text);
+  border-radius: 25px;
+  color: #ffffff;
+}
+.city-box {
+    flex: 1;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    color: var(--color-text);
+    font-size: 16px;
+}
+.date {
+  font-size: 18px;
+  overflow: hidden;
+}
+.today-card {
+  width: 418px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.today-icon {
+  width: 192px;
+  margin-top: 80px;
+}
+.today-temp {
+  font-size: 40px;
+  margin-top: 16px;
+}
+.today-description {
+  margin-top: 8px;
+  font-size: 20px;
+}
+.today-range {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  opacity: 0.9;
+}
+.today-temp::after,
+#max::after,
+#min::after {
+    content: "\00B0";
+}
+.city-box::placeholder {
+    color: var(--color-text);
+}
