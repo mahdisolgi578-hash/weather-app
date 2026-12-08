@@ -21,18 +21,20 @@ body {
 }
 .app {
   padding: 68px 58px 0;
+  min-height: 100vh;
 }
 .header {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
 }
 .top-bar {
+  position: relative;
   width: 418px;
   height: 50px;
- display: flex;
- align-items: center;
+  display: flex;
+  align-items: center;
   padding: 0 24px;
   gap: 10px;
   border: 1px solid var(--color-text);
@@ -40,29 +42,75 @@ body {
   color: #ffffff;
 }
 .city-box {
-    flex: 1;
-    height: 100%;
-    border: none;
-    outline: none;
-    background: transparent;
-    font-family: inherit;
-    color: var(--color-text);
-    font-size: 16px;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  color: var(--color-text);
+  font-size: 16px;
+  cursor: pointer;
+  gap: 8px;
+}
+.city-box {
+  flex-shrink: 0;
+}
+.city-list {
+  display: none;
+  position: absolute;
+  padding: 8px;
+  width: 100%;
+  background: var(--color-text);
+  top: 52px;
+  right: 0;
+  border-radius: 12px;
+}
+.city-list.show {
+  display: flex;
+  flex-direction: column;
+}
+.city-option {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  color: #464646;
+  text-align: right;
+  cursor: pointer;
+}
+.city-option:hover {
+  background: #d1eaf1;
 }
 .date {
   font-size: 18px;
   overflow: hidden;
 }
+.main {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 30px;
+  margin-top: 50px;
+}
 .today-card {
-  width: 418px;
+  width: 419px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
 }
 .today-icon {
-  width: 192px;
-  margin-top: 80px;
+  width: 250px;
+  margin-top: 20px;
 }
 .today-temp {
   font-size: 40px;
@@ -82,8 +130,41 @@ body {
 .today-temp::after,
 #max::after,
 #min::after {
-    content: "\00B0";
+  content: "\00B0";
 }
-.city-box::placeholder {
-    color: var(--color-text);
+.forecast {
+  flex: 1;
+  padding: 20px;
+  background: #ffffff0d;
+  border-radius: 12px;
+}
+.forecast h2 {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 15px;
+}
+.forecast-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 100px 100px;
+  align-items: center;
+
+  padding: 15px 0;
+  border-bottom: 1px solid #ffffff1f;
+}
+.forecast-row span:first-child {
+  text-align: right;
+}
+.forecast-row:last-child {
+  border-bottom: none;
+}
+.forecast-row span {
+  text-align: center;
+}
+.forecast-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  justify-content: center;
 }
