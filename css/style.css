@@ -76,6 +76,9 @@ body {
 }
 .city-option {
   width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 12px;
   background: transparent;
   border: none;
@@ -84,6 +87,9 @@ body {
   color: #464646;
   text-align: right;
   cursor: pointer;
+}
+.city-option svg {
+  color: #2a34b9;
 }
 .city-option:hover {
   background: #d1eaf1;
