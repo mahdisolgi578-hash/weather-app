@@ -2,22 +2,129 @@ const cities = [
   {
     name: "تهران، تهران",
     latitude: 35.6892,
-    longitude: 51.3890
+    longitude: 51.389,
   },
   {
     name: "شیراز، فارس",
     latitude: 29.5918,
-    longitude: 52.5837
-  }
+    longitude: 52.5837,
+  },
 ];
 
 async function getWeather(selectedCity) {
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${selectedCity.latitude}&longitude=${selectedCity.longitude}`;
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${selectedCity.latitude}&longitude=${selectedCity.longitude}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=7`;
+
+  let data;
+
+  loading.style.display = "block";
+
+  errorMessage.textContent = "";
+
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error("خطا در دریافت اطلاعات آب و هوا");
+    }
+
+    data = await response.json();
+
+    const currentInfo = getWeatherInfo(data.current.weather_code);
+
+    const currentWeather = {
+      temp: data.current.temperature_2m,
+      description: currentInfo.description,
+      max: data.daily.temperature_2m_max[0],
+      min: data.daily.temperature_2m_min[0],
+    };
+
+    weatherIcon.src = "./images/" + currentInfo.icon;
+
+    renderCurrent(currentWeather);
+    const forecast = [];
+
+    for (let i = 0; i < data.daily.time.length; i++) {
+      const weatherInfo = getWeatherInfo(data.daily.weather_code[i]);
+
+      const date = new Date(data.daily.time[i]);
+
+      const dayName = new Intl.DateTimeFormat("fa-IR", {
+        weekday: "long",
+      }).format(date);
+
+      const day = {
+        max: data.daily.temperature_2m_max[i],
+        min: data.daily.temperature_2m_min[i],
+        icon: weatherInfo.icon,
+        day: dayName,
+      };
+
+      forecast.push(day);
+    }
+    renderForecast(forecast);
+  } catch (error) {
+    errorMessage.textContent = error.message;
+    return;
+  } finally {
+    loading.style.display = "none";
+  }
 }
- getWeather(cities[1]);
 
+function getWeatherInfo(weatherCode) {
+  if (weatherCode === 0) {
+    return {
+      description: "آسمان صاف",
+      icon: "Sun.svg",
+    };
+  } else if (weatherCode === 3) {
+    return {
+      description: "ابری",
+      icon: "Sun-cloud.svg",
+    };
+  } else if (weatherCode === 61) {
+    return {
+      description: "باران ملایم",
+      icon: "mid-rain.svg",
+    };
+  } else if (weatherCode === 2) {
+    return {
+      description: "نیمه ابری",
+      icon: "Sun-cloud.svg",
+    };
+  } else if (weatherCode === 80) {
+    return {
+      description: "رگبار باران",
+      icon: "angled.svg",
+    };
+  } else if (weatherCode === 1) {
+    return {
+      description: "آفتابی",
+      icon: "Sun.svg",
+    };
+  } else if (weatherCode === 63) {
+    return {
+      description: "باران متوسط",
+      icon: "mid-rain.svg",
+    };
+  } else if (weatherCode === 95) {
+    return {
+      description: "رعد و برق",
+      icon: "zap.svg",
+    };
+  } else {
+    return {
+      description: "وضعیت نامشخص",
+      icon: "Cloud.svg",
+    };
+  }
+}
 
+function renderCurrent(weather) {
+  for (const fieldName of Object.keys(weather)) {
+    const value = weather[fieldName].toLocaleString("fa-IR");
 
+    document.querySelector("#" + fieldName).textContent = value;
+  }
+}
 
 const cityButton = document.querySelector("#city-button");
 
@@ -30,6 +137,10 @@ const cityOptions = document.querySelectorAll(".city-option");
 const forecastList = document.querySelector("#forecast-list");
 
 const weatherIcon = document.querySelector("#icon");
+
+const loading = document.querySelector("#loading");
+
+const errorMessage = document.querySelector("#error-message");
 
 function renderForecast(forecast) {
   forecastList.textContent = "";
@@ -71,22 +182,12 @@ for (const option of cityOptions) {
 
     const selectedCity = cities[cityIndex];
 
-    weatherIcon.src = "./images/" + selectedCity.currentIcon;
-
     cityName.textContent = selectedCity.name;
 
-    renderCurrent(selectedCity.currentWeather);
-
-    renderForecast(selectedCity.forecast);
+    getWeather(selectedCity);
 
     cityList.classList.remove("show");
   });
 }
 
-cityName.textContent = cities[0].name;
-
-renderCurrent(cities[0].currentWeather);
-
-renderForecast(cities[0].forecast);
- 
-weatherIcon.src = "./images/" + cities[0].currentIcon;
+getWeather(cities[0]);

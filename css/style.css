@@ -174,3 +174,7 @@ body {
   object-fit: contain;
   justify-content: center;
 }
+#loading,
+#error-message {
+  display: none;
+}
