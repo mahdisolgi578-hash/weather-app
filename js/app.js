@@ -93,7 +93,7 @@ function getWeatherInfo(weatherCode) {
   } else if (weatherCode === 80) {
     return {
       description: "رگبار باران",
-      icon: "angled.svg",
+      icon: "angled.svg"
     };
   } else if (weatherCode === 1) {
     return {
