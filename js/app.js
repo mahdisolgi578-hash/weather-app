@@ -60,7 +60,19 @@ async function getWeather(selectedCity) {
 
       forecast.push(day);
     }
+
     renderForecast(forecast);
+
+    const date = new Date(data.daily.time[0]);
+
+    const dayName = new Intl.DateTimeFormat("fa-IR", {
+      weekday : "long",
+      day : "numeric",
+      month : "long"
+    }).format(date);
+
+    dailyDate.textContent = dayName;
+
   } catch (error) {
     errorMessage.textContent = error.message;
     return;
@@ -141,6 +153,8 @@ const weatherIcon = document.querySelector("#icon");
 const loading = document.querySelector("#loading");
 
 const errorMessage = document.querySelector("#error-message");
+
+const dailyDate = document.querySelector(".date");
 
 function renderForecast(forecast) {
   forecastList.textContent = "";
