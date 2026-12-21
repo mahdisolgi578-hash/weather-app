@@ -1,0 +1,85 @@
+@font-face {
+  font-family: vazirmatn;
+  src: url(../fonts/webfonts/Vazirmatn-Regular.woff2);
+}
+:root {
+  /*colors*/
+  --color-bg: linear-gradient(
+    167.44deg,
+    #0b7da1 0%,
+    #33aadd 47.38%,
+    #2dc8ea 100%
+  );
+  --color-text: #ffffff;
+  --color-texe-dark: #464646;
+  --color-icon: #2a34b9;
+  --color-hover: #d1eaf1;
+  --color-border: #ffffff1f;
+  --color-surface: #ffffff0d;
+
+  /*fonts*/
+  --font--primary: vazirmatn;
+
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 32px;
+  --font-size-3xl: 40px;
+
+  /*spacing*/
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 30px;
+  --space-8: 32px;
+  --space-9: 50px;
+  --space-10: 58px;
+  --space-11: 68px;
+
+  /*border-radius*/
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 25px;
+  --radius-full: 50%;
+
+  /*layout*/
+  --container-max-width: 1440px;
+  --content-width: 419px;
+  --topbar-width: 418px;
+
+  /*icon-sizes*/
+  --icon-sm: 26px;
+  --icon-md: 32px;
+  --icon-lg: 50px;
+  --icon-xl: 250px;
+
+  /*Effects*/
+  --opacity-muted: 0.9;
+  --border-width: 1px;
+  --transition-default: 0.2s ease;
+}
+
+body {
+  font-family: var(--font--primary);
+  width: 100%;
+  max-width: 1440px;
+  min-height: 844px;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+body.day {
+    --color-bg: linear-gradient(
+        167.44deg,
+        #0b7da1 0%,
+        #33aadd 47.38%,
+        #2dc8ea 100%
+      );
+}
+body.night {
+    --color-bg: linear-gradient(167.44deg, #08244F 0%, #134CB5 47.38%, #0B42AB 100%);
+}
