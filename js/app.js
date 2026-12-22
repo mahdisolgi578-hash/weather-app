@@ -26,7 +26,7 @@ const cities = [
   },
 ];
 
-//weatherInfo 
+//weatherInfo
 const weatherInfo = (() => {
   const drizzle = {
     description: "نم‌نم باران",
@@ -69,7 +69,6 @@ const weatherInfo = (() => {
   };
 
   return {
-
     0: {
       description: "آسمان صاف",
       icon: {
@@ -140,26 +139,54 @@ const weatherInfo = (() => {
         night: "moon-cloud-zap.svg",
       },
     },
+    56: {
+      description: "نم نم باران یخ زده خفیف",
+      icon: {
+        day: "cloud-angled-rain-zap.svg",
+        night: "moon-cloud-zap.svg",
+      },
+    },
+    57: {
+      description: "نم نم باران یخ زده شدید",
+      icon: {
+        day: "cloud-angled-rain-zap.svg",
+        night: "moon-cloud-zap.svg",
+      },
+    },
+    66: {
+      description: "باران یخ زده خفیف",
+      icon: {
+        day: "cloud-angled-rain-zap.svg",
+        night: "moon-cloud-zap.svg",
+      },
+    },
+    67: {
+      description: "باران یخ زده شدید",
+      icon: {
+        day: "cloud-angled-rain-zap.svg",
+        night: "moon-cloud-zap.svg",
+      },
+    },
 
     51: drizzle,
     53: drizzle,
     55: drizzle,
 
-    61:rain,
-    63:rain,
-    65:rain,
-    
-    71:snow,
-    73:snow,
-    75:snow,
+    61: rain,
+    63: rain,
+    65: rain,
+
+    71: snow,
+    73: snow,
+    75: snow,
 
     80: rainShowers,
     81: rainShowers,
     82: rainShowers,
 
     85: snowShowers,
-    86: snowShowers
-  }
+    86: snowShowers,
+  };
 })();
 
 // Elements
@@ -182,6 +209,8 @@ const citySearch = document.querySelector("#city-search");
 
 const overlay = document.querySelector(".overlay");
 
+const topBar = document.querySelector(".top-bar");
+
 let weatherData = null;
 
 async function getWeather(selectedCity) {
@@ -198,6 +227,8 @@ async function getWeather(selectedCity) {
     }
 
     weatherData = await response.json();
+    localStorage.setItem("city", selectedCity.name);
+    citySearch.value = selectedCity.name;
 
     const currentInfo = getWeatherInfo(
       weatherData.current.weather_code,
@@ -205,10 +236,10 @@ async function getWeather(selectedCity) {
     );
 
     const currentWeather = {
-      temp: weatherData.current.temperature_2m,
+      temp: Math.round(weatherData.current.temperature_2m),
       description: currentInfo.description,
-      max: weatherData.daily.temperature_2m_max[0],
-      min: weatherData.daily.temperature_2m_min[0],
+      max: Math.round(weatherData.daily.temperature_2m_max[0]),
+      min: Math.round(weatherData.daily.temperature_2m_min[0]),
     };
 
     updateWeatherIcons(weatherData, currentTheme);
@@ -229,9 +260,10 @@ async function getWeather(selectedCity) {
       }).format(date);
 
       const day = {
-        max: weatherData.daily.temperature_2m_max[i],
-        min: weatherData.daily.temperature_2m_min[i],
+        max: Math.round(weatherData.daily.temperature_2m_max[i]),
+        min: Math.round(weatherData.daily.temperature_2m_min[i]),
         icon: weatherInfo.icon,
+        description: weatherInfo.description,
         day: dayName,
       };
 
@@ -266,8 +298,6 @@ function getWeatherInfo(weatherCode, theme) {
       night: "moon.svg",
     },
   };
-  
-
 
   return {
     description: info.description,
@@ -330,6 +360,7 @@ function updateWeatherIcons(weatherData, theme) {
   const currentInfo = getWeatherInfo(weatherData.current.weather_code, theme);
 
   weatherIcon.src = "./images/" + currentInfo.icon;
+  weatherIcon.alt = currentInfo.description;
 
   for (let i = 0; i < forecastList.children.length; i++) {
     const weatherCode = weatherData.daily.weather_code[i + 1];
@@ -362,7 +393,7 @@ function renderForecast(forecast) {
 
     const dayIcon = document.createElement("img");
     dayIcon.src = "./images/" + day.icon;
-    dayIcon.alt = "weather icon";
+    dayIcon.alt = day.description;
     dayIcon.classList.add("forecast-icon");
 
     const min = document.createElement("span");
@@ -382,13 +413,10 @@ function renderForecast(forecast) {
 function selectCity(cityIndex) {
   const selectedCity = cities[cityIndex];
 
-  localStorage.setItem("city", selectedCity.name);
-  citySearch.value = selectedCity.name;
-
   getWeather(selectedCity);
 
   cityList.classList.remove("show");
-  overlay.style.display = "none"
+  overlay.style.display = "none";
 }
 
 citySearch.addEventListener("click", function () {
@@ -424,9 +452,9 @@ citySearch.addEventListener("input", function () {
 });
 
 document.addEventListener("click", function (event) {
-  if (!citySearch.contains(event.target) && !cityList.contains(event.target)) {
+  if (!topBar.contains(event.target) && !cityList.contains(event.target)) {
     cityList.classList.remove("show");
-    overlay.style.display = "none"
+    overlay.style.display = "none";
   }
 });
 
