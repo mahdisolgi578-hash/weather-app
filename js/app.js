@@ -453,6 +453,7 @@ citySearch.addEventListener("input", function () {
 
 document.addEventListener("click", function (event) {
   if (!topBar.contains(event.target) && !cityList.contains(event.target)) {
+    citySearch.value = localStorage.getItem("city");
     cityList.classList.remove("show");
     overlay.style.display = "none";
   }
