@@ -1,6 +1,7 @@
 .app {
   padding: var(--space-11) var(--space-10);
   min-height: 100vh;
+  position: relative;
 }
 .header {
   display: flex;

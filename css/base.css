@@ -83,3 +83,20 @@ body.day {
 body.night {
     --color-bg: linear-gradient(167.44deg, #08244F 0%, #134CB5 47.38%, #0B42AB 100%);
 }
+
+body::after {
+  content: "";
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: auto;
+  aspect-ratio: 1440 / 265;
+  background-image: url("../images/background-waves.svg");
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: 100% 100%;
+  pointer-events: none;
+  z-index: 0;
+}
