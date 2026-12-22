@@ -1,0 +1,20 @@
+.app {
+  padding: var(--space-11) var(--space-10);
+  min-height: 100vh;
+  position: relative;
+}
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+.main {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: var(--space-7);
+  margin-top: var(--space-9);
+}

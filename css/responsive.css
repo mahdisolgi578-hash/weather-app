@@ -1,0 +1,78 @@
+@media (max-width: 768px) {
+  .app {
+    padding: var(--space-8) var(--space-6);
+  }
+  .header {
+    width: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-6);
+  }
+  .top-bar {
+    width: 100%;
+  }
+  .main {
+    flex-direction: column;
+  }
+  .today-card,
+  .forecast {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: var(--space-8) var(--space-4);
+  }
+  .header {
+    gap: var(--space-5);
+  }
+  .top-bar {
+    height: 45px;
+  }
+  .date {
+    font-size: var(--font-size-sm);
+    margin: 0;
+  }
+  .main {
+    gap: var(--space-5);
+    margin-top: var(--space-6);
+  }
+  .today-icon {
+    width: 200px;
+    margin-top: 10px;
+    margin-bottom: -10px;
+  }
+  .today-temp {
+    font-size: var(--font-size-2xl);
+    margin-top: 5px;
+  }
+  .today-description {
+    font-size: var(--font-size-md);
+    margin-top: var(--space-4);
+  }
+  .forecast {
+    padding: var(--space-3);
+  }
+  .forecast h2 {
+    font-size: 14px;
+  }
+  .forecast-row {
+    grid-template-columns: 1fr 50px 1fr 1fr;
+    font-size: var(--font-size-sm);
+  }
+  .forecast-icon {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+  }
+  #loading svg {
+    width: 80px;
+    height: 80px;
+  }
+}
+@media (max-width: 320px) {
+  .forecast-row {
+    font-size: var(--font-size-xs);
+  }
+}
