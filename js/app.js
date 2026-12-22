@@ -26,6 +26,142 @@ const cities = [
   },
 ];
 
+//weatherInfo 
+const weatherInfo = (() => {
+  const drizzle = {
+    description: "نم‌نم باران",
+    icon: {
+      day: "cloud-hailstone.svg",
+      night: "moon-cloud-hailstone.svg",
+    },
+  };
+
+  const rain = {
+    description: "باران",
+    icon: {
+      day: "cloud-mid-rain.svg",
+      night: "moon-cloud-mid-rain.svg",
+    },
+  };
+
+  const snow = {
+    description: "برف",
+    icon: {
+      day: "cloud-snow.svg",
+      night: "moon-cloud-snow.svg",
+    },
+  };
+
+  const rainShowers = {
+    description: "رگبار باران",
+    icon: {
+      day: "cloud-hailstone.svg",
+      night: "moon-cloud-hailstone.svg",
+    },
+  };
+
+  const snowShowers = {
+    description: "رگبار برف",
+    icon: {
+      day: "cloud-hailstone.svg",
+      night: "moon-cloud-hailstone.svg",
+    },
+  };
+
+  return {
+
+    0: {
+      description: "آسمان صاف",
+      icon: {
+        day: "sun.svg",
+        night: "moon.svg",
+      },
+    },
+    1: {
+      description: "عمدتاً صاف",
+      icon: {
+        day: "sun.svg",
+        night: "moon.svg",
+      },
+    },
+    2: {
+      description: "نیمه ابری",
+      icon: {
+        day: "sun-cloud.svg",
+        night: "moon-cloud.svg",
+      },
+    },
+    3: {
+      description: "کاملاً ابری",
+      icon: {
+        day: "cloud.svg",
+        night: "moon-cloud.svg",
+      },
+    },
+    45: {
+      description: "مه",
+      icon: {
+        day: "cloud.svg",
+        night: "moon-cloud.svg",
+      },
+    },
+    48: {
+      description: "مه همراه با رسوب یخ‌زده",
+      icon: {
+        day: "cloud-hailstone.svg",
+        night: "moon-cloud-hailstone.svg",
+      },
+    },
+    77: {
+      description: "دانه‌های برف",
+      icon: {
+        day: "cloud-hailstone.svg",
+        night: "moon-cloud-hailstone.svg",
+      },
+    },
+    95: {
+      description: "رعدوبرق",
+      icon: {
+        day: "zap.svg",
+        night: "moon-cloud-zap.svg",
+      },
+    },
+    96: {
+      description: "رعدوبرق همراه با تگرگ خفیف",
+      icon: {
+        day: "cloud-angled-rain-zap.svg",
+        night: "moon-cloud-zap.svg",
+      },
+    },
+    99: {
+      description: "رعدوبرق همراه با تگرگ شدید",
+      icon: {
+        day: "cloud-angled-rain-zap.svg",
+        night: "moon-cloud-zap.svg",
+      },
+    },
+
+    51: drizzle,
+    53: drizzle,
+    55: drizzle,
+
+    61:rain,
+    63:rain,
+    65:rain,
+    
+    71:snow,
+    73:snow,
+    75:snow,
+
+    80: rainShowers,
+    81: rainShowers,
+    82: rainShowers,
+
+    85: snowShowers,
+    86: snowShowers
+  }
+})();
+
 // Elements
 
 const cityList = document.querySelector("#city-list");
@@ -123,53 +259,20 @@ async function getWeather(selectedCity) {
 }
 
 function getWeatherInfo(weatherCode, theme) {
-  if (weatherCode === 0) {
-    return {
-      description: "آسمان صاف",
-      icon: theme === "night" ? "moon.svg" : "sun.svg",
-    };
-  } else if (weatherCode === 3) {
-    return {
-      description: "کاملا ابری",
-      icon: theme === "night" ? "moon-cloud.svg" : "cloud.svg",
-    };
-  } else if (weatherCode === 61) {
-    return {
-      description: "باران خفیف",
-      icon: theme === "night" ? "moon-cloud-little-rain.svg" : "mid-rain.svg",
-    };
-  } else if (weatherCode === 2) {
-    return {
-      description: "نیمه ابری",
-      icon: theme === "night" ? "moon-cloud.svg" : "sun-cloud.svg",
-    };
-  } else if (weatherCode === 80) {
-    return {
-      description: "رگبار باران",
-      icon: theme === "night" ? "moon-cloud-angled rain.svg" : "angled.svg",
-    };
-  } else if (weatherCode === 1) {
-    return {
-      description: "آفتابی",
-      icon: theme === "night" ? "moon.svg" : "sun.svg",
-    };
-  } else if (weatherCode === 63) {
-    return {
-      description: "باران متوسط",
-      icon:
-        theme === "night" ? "moon-cloud-mid-rain.svg" : "cloud-mid-rain.svg",
-    };
-  } else if (weatherCode === 95) {
-    return {
-      description: "رعد و برق",
-      icon: theme === "night" ? "moon-cloud-zap.svg" : "zap.svg",
-    };
-  } else {
-    return {
-      description: "وضعیت نامشخص",
-      icon: theme === "night" ? "Moon.svg" : "Sun.svg",
-    };
-  }
+  const info = weatherInfo[weatherCode] || {
+    description: "وضعیت نامشخص",
+    icon: {
+      day: "sun.svg",
+      night: "moon.svg",
+    },
+  };
+  
+
+
+  return {
+    description: info.description,
+    icon: info.icon[theme],
+  };
 }
 
 function getTheme(hour) {
