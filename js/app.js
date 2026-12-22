@@ -21,12 +21,12 @@ const cities = [
   },
   {
     name: "شیرود،مازندران",
-    latitude: 36.84500,
+    latitude: 36.845,
     longitude: 50.78944,
-  }
+  },
 ];
 
-// Elements 
+// Elements
 
 const cityList = document.querySelector("#city-list");
 
@@ -43,6 +43,8 @@ const errorMessage = document.querySelector("#error-message");
 const dailyDate = document.querySelector(".date");
 
 const citySearch = document.querySelector("#city-search");
+
+const overlay = document.querySelector(".overlay");
 
 let weatherData = null;
 
@@ -61,7 +63,10 @@ async function getWeather(selectedCity) {
 
     weatherData = await response.json();
 
-    const currentInfo = getWeatherInfo(weatherData.current.weather_code, currentTheme);
+    const currentInfo = getWeatherInfo(
+      weatherData.current.weather_code,
+      currentTheme
+    );
 
     const currentWeather = {
       temp: weatherData.current.temperature_2m,
@@ -76,7 +81,10 @@ async function getWeather(selectedCity) {
     const forecast = [];
 
     for (let i = 1; i < weatherData.daily.time.length; i++) {
-      const weatherInfo = getWeatherInfo(weatherData.daily.weather_code[i],currentTheme);
+      const weatherInfo = getWeatherInfo(
+        weatherData.daily.weather_code[i],
+        currentTheme
+      );
 
       const date = new Date(weatherData.daily.time[i]);
 
@@ -93,8 +101,6 @@ async function getWeather(selectedCity) {
 
       forecast.push(day);
     }
-
-    
 
     renderForecast(forecast);
 
@@ -116,57 +122,54 @@ async function getWeather(selectedCity) {
   }
 }
 
-
-
-function getWeatherInfo(weatherCode,theme) {
-
+function getWeatherInfo(weatherCode, theme) {
   if (weatherCode === 0) {
     return {
       description: "آسمان صاف",
-       icon: theme === "night" ? "moon.svg" : "sun.svg"
+      icon: theme === "night" ? "moon.svg" : "sun.svg",
     };
   } else if (weatherCode === 3) {
     return {
       description: "کاملا ابری",
-      icon: theme === "night" ? "moon-cloud.svg" : "cloud.svg"
+      icon: theme === "night" ? "moon-cloud.svg" : "cloud.svg",
     };
   } else if (weatherCode === 61) {
     return {
       description: "باران خفیف",
-      icon: theme === "night" ? "moon-cloud-little-rain.svg" : "mid-rain.svg"
+      icon: theme === "night" ? "moon-cloud-little-rain.svg" : "mid-rain.svg",
     };
   } else if (weatherCode === 2) {
     return {
       description: "نیمه ابری",
-      icon: theme === "night" ? "moon-cloud.svg" : "sun-cloud.svg"
+      icon: theme === "night" ? "moon-cloud.svg" : "sun-cloud.svg",
     };
   } else if (weatherCode === 80) {
     return {
       description: "رگبار باران",
-      icon: theme === "night" ? "moon-cloud-angled rain.svg" : "angled.svg"
+      icon: theme === "night" ? "moon-cloud-angled rain.svg" : "angled.svg",
     };
   } else if (weatherCode === 1) {
     return {
       description: "آفتابی",
-      icon: theme === "night" ? "moon.svg" : "sun.svg"
+      icon: theme === "night" ? "moon.svg" : "sun.svg",
     };
   } else if (weatherCode === 63) {
     return {
       description: "باران متوسط",
-      icon: theme === "night" ? "moon-cloud-mid-rain.svg" : "cloud-mid-rain.svg"
+      icon:
+        theme === "night" ? "moon-cloud-mid-rain.svg" : "cloud-mid-rain.svg",
     };
   } else if (weatherCode === 95) {
     return {
       description: "رعد و برق",
-      icon: theme === "night" ? "moon-cloud-zap.svg" : "zap.svg"
+      icon: theme === "night" ? "moon-cloud-zap.svg" : "zap.svg",
     };
   } else {
     return {
       description: "وضعیت نامشخص",
-      icon: theme === "night" ? "Moon.svg" : "Sun.svg"
+      icon: theme === "night" ? "Moon.svg" : "Sun.svg",
     };
   }
-  
 }
 
 function getTheme(hour) {
@@ -178,7 +181,6 @@ function getTheme(hour) {
 }
 
 function applyTheme(theme) {
-
   if (theme === "day") {
     document.body.classList.remove("night");
     document.body.classList.add("day");
@@ -205,39 +207,36 @@ let currentTheme = updateTheme();
 setInterval(() => {
   currentTheme = updateTheme();
   if (weatherData) {
-    updateWeatherIcons(weatherData,currentTheme)
+    updateWeatherIcons(weatherData, currentTheme);
   }
 }, 60000);
 
-
 const savedCityName = localStorage.getItem("city");
 
-let selectedCity = cities.find(city => city.name === savedCityName);
+let selectedCity = cities.find((city) => city.name === savedCityName);
 
 if (!selectedCity) {
- selectedCity = cities[0];
-} 
+  selectedCity = cities[0];
+}
 
 citySearch.value = selectedCity.name;
 
 getWeather(selectedCity);
 
 function updateWeatherIcons(weatherData, theme) {
-
-  const currentInfo = getWeatherInfo(weatherData.current.weather_code,theme);
+  const currentInfo = getWeatherInfo(weatherData.current.weather_code, theme);
 
   weatherIcon.src = "./images/" + currentInfo.icon;
 
   for (let i = 0; i < forecastList.children.length; i++) {
     const weatherCode = weatherData.daily.weather_code[i + 1];
-   const weatherInfo = getWeatherInfo(weatherCode,theme);
-    const dayIcon = forecastList.children[i].querySelector("img");    
+    const weatherInfo = getWeatherInfo(weatherCode, theme);
+    const dayIcon = forecastList.children[i].querySelector("img");
 
-   const imagePath = "./images/" + weatherInfo.icon
+    const imagePath = "./images/" + weatherInfo.icon;
 
-    dayIcon.src = imagePath; 
+    dayIcon.src = imagePath;
   }
-
 }
 
 function renderCurrent(weather) {
@@ -277,49 +276,64 @@ function renderForecast(forecast) {
     forecastList.appendChild(row);
   }
 }
+function selectCity(cityIndex) {
+  const selectedCity = cities[cityIndex];
 
-citySearch.addEventListener("click", function() {
+  localStorage.setItem("city", selectedCity.name);
+  citySearch.value = selectedCity.name;
+
+  getWeather(selectedCity);
+
+  cityList.classList.remove("show");
+  overlay.style.display = "none"
+}
+
+citySearch.addEventListener("click", function () {
   if (!cityList.classList.contains("show")) {
     citySearch.value = "";
     cityList.classList.add("show");
+    overlay.style.display = "block";
 
     for (const option of cityOptions) {
-      option.style.display = "flex"
+      option.style.display = "flex";
     }
   }
-})
+});
 
 for (const option of cityOptions) {
   option.addEventListener("click", function () {
-    const cityIndex = Number(option.dataset.cityIndex);
-
-    const selectedCity = cities[cityIndex];
-
-    localStorage.setItem("city", selectedCity.name);
-
-    citySearch.value = selectedCity.name;
-
-    getWeather(selectedCity);
-
-    cityList.classList.remove("show");
+    selectCity(Number(option.dataset.cityIndex));
   });
 }
 
-citySearch.addEventListener("input", function() {
+citySearch.addEventListener("input", function () {
   const searchValue = citySearch.value.trim();
-  console.log(searchValue)
 
   for (const option of cityOptions) {
-    const city = option.textContent
-    
+    const city = option.textContent;
+
     if (city.includes(searchValue)) {
-      option.style.display = "flex"
+      option.style.display = "flex";
     } else {
-      option.style.display = "none"
+      option.style.display = "none";
     }
-
   }
+});
 
-})
+document.addEventListener("click", function (event) {
+  if (!citySearch.contains(event.target) && !cityList.contains(event.target)) {
+    cityList.classList.remove("show");
+    overlay.style.display = "none"
+  }
+});
 
-
+citySearch.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+    const firstCity = Array.from(cityOptions).find((option) => {
+      return option.style.display === "flex";
+    });
+    if (firstCity) {
+      selectCity(Number(firstCity.dataset.cityIndex));
+    }
+  }
+});
